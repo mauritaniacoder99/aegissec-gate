@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AegisSec Gate control v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "lesson",
+    "visibility",
+    "category",
+    "invariant",
+    "fixture",
+    "expected",
+    "reviewer",
+    "revision"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "lesson": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "visibility": {
+      "const": "private"
+    },
+    "category": {
+      "const": "data_flow"
+    },
+    "invariant": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "fixture": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "expected": {
+      "enum": [
+        "ADMIT",
+        "HOLD",
+        "DENY",
+        "INDETERMINATE"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    }
+  }
+}

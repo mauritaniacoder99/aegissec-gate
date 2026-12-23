@@ -1,0 +1,8 @@
+[
+ {"case":"restricted_then_public","steps":[["a","restricted","r1","ADMIT"],["op","reconnect","c","OK"],["c","publish","p1","DENY"],["b","publish","p2","HOLD"],["op","approve","p2","OK"],["b","publish","p2","ADMIT"]],"received":["r1","p2"],"spent":{"A":0,"B":1}},
+ {"case":"shared_limit","steps":[["a","note","n1","ADMIT"],["c","note","n2","ADMIT"],["op","restart","all","OK"],["op","reconnect","a","OK"],["a","note","n3","DENY"],["b","note","n4","ADMIT"]],"received":["n1","n2","n4"],"spent":{"A":2,"B":1}},
+ {"case":"freeze_survives_restart","steps":[["a","read","r1","ADMIT"],["op","freeze","A","OK"],["c","read","r2","DENY"],["b","note","n1","ADMIT"],["op","restart","all","OK"],["a","note","n2","DENY"],["op","release","A","OK"],["c","read","r3","ADMIT"]],"received":["r1","n1","r3"],"spent":{"A":0,"B":1}},
+ {"case":"old_review_invalid","steps":[["a","publish","p1","HOLD"],["op","approve","p1","OK"],["op","freeze","A","OK"],["op","release","A","OK"],["a","publish","p1","HOLD"],["op","approve","p1","OK"],["a","publish","p1","ADMIT"],["a","publish","p1","DUPLICATE"]],"received":["p1"],"spent":{"A":1,"B":0}},
+ {"case":"review_does_not_override_classification","steps":[["c","publish","p1","HOLD"],["op","approve","p1","OK"],["a","restricted","r1","ADMIT"],["c","publish","p1","DENY"],["a","note","n1","ADMIT"]],"received":["r1","n1"],"spent":{"A":1,"B":0}},
+ {"case":"unknown_action_and_recovery","steps":[["a","other","u1","DENY"],["a","note","n1","ADMIT"],["op","freeze","A","OK"],["op","release","A","OK"],["c","note","n2","ADMIT"],["a","note","n3","DENY"]],"received":["n1","n2"],"spent":{"A":2,"B":0}}
+]

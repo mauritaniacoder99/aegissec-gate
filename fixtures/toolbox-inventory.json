@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "review_profile": "fictional_inventory",
+  "entries": [
+    {"source_id":"demo_read_v1","capability":"read","workspace":"A","data":"PUBLIC","destination_clearance":"RESTRICTED"},
+    {"source_id":"demo_note_v1","capability":"note","workspace":"A","data":"INTERNAL","destination_clearance":"RESTRICTED"}
+  ]
+}

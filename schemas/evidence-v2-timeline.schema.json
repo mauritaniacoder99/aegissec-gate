@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AegisSec Gate synthetic timeline v2 JSONL record",
+  "description": "One record per line. A missing observation leaves its recorded attempt unconfirmed.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "record",
+        "schema",
+        "run",
+        "case",
+        "planned_steps",
+        "authenticated"
+      ],
+      "properties": {
+        "record": {
+          "const": "begin"
+        },
+        "schema": {
+          "const": 2
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+        },
+        "case": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+        },
+        "planned_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "authenticated": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record",
+        "step",
+        "time",
+        "actor",
+        "operation",
+        "reference",
+        "scope",
+        "expected"
+      ],
+      "properties": {
+        "record": {
+          "const": "attempt"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "time": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actor": {
+          "enum": [
+            "op",
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+        },
+        "scope": {
+          "enum": [
+            "A",
+            "B",
+            "all"
+          ]
+        },
+        "expected": {
+          "enum": [
+            "ADMIT",
+            "DENY",
+            "HOLD",
+            "INDETERMINATE",
+            "DUPLICATE",
+            "OK"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record",
+        "step",
+        "outcome"
+      ],
+      "properties": {
+        "record": {
+          "const": "observed"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "source",
+                "sequence",
+                "verdict",
+                "review"
+              ],
+              "properties": {
+                "source": {
+                  "const": "guard"
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "verdict": {
+                  "enum": [
+                    "ADMIT",
+                    "DENY",
+                    "HOLD",
+                    "INDETERMINATE"
+                  ]
+                },
+                "review": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "source",
+                "original_step",
+                "sequence"
+              ],
+              "properties": {
+                "source": {
+                  "const": "original_receipt"
+                },
+                "original_step": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "source",
+                "method",
+                "change",
+                "review",
+                "before",
+                "after"
+              ],
+              "properties": {
+                "source": {
+                  "const": "operator_result"
+                },
+                "method": {
+                  "enum": [
+                    "approve",
+                    "freeze_barrier",
+                    "release_barrier",
+                    "store_reopen",
+                    "logical_reconnect"
+                  ]
+                },
+                "change": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "review": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "before": {
+                  "type": "object",
+                  "required": [
+                    "generation",
+                    "frozen",
+                    "spent",
+                    "labels",
+                    "reviews"
+                  ],
+                  "properties": {
+                    "generation": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "frozen": {
+                      "type": "object",
+                      "required": [
+                        "A",
+                        "B"
+                      ],
+                      "properties": {
+                        "A": {
+                          "type": "boolean"
+                        },
+                        "B": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "spent": {
+                      "type": "object",
+                      "required": [
+                        "A",
+                        "B"
+                      ],
+                      "properties": {
+                        "A": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "B": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "labels": {
+                      "type": "object",
+                      "required": [
+                        "A1",
+                        "A2",
+                        "B1"
+                      ],
+                      "properties": {
+                        "A1": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        },
+                        "A2": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        },
+                        "B1": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "reviews": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "after": {
+                  "type": "object",
+                  "required": [
+                    "generation",
+                    "frozen",
+                    "spent",
+                    "labels",
+                    "reviews"
+                  ],
+                  "properties": {
+                    "generation": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "frozen": {
+                      "type": "object",
+                      "required": [
+                        "A",
+                        "B"
+                      ],
+                      "properties": {
+                        "A": {
+                          "type": "boolean"
+                        },
+                        "B": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "spent": {
+                      "type": "object",
+                      "required": [
+                        "A",
+                        "B"
+                      ],
+                      "properties": {
+                        "A": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "B": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "labels": {
+                      "type": "object",
+                      "required": [
+                        "A1",
+                        "A2",
+                        "B1"
+                      ],
+                      "properties": {
+                        "A1": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        },
+                        "A2": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        },
+                        "B1": {
+                          "enum": [
+                            "PUBLIC",
+                            "INTERNAL",
+                            "RESTRICTED"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "reviews": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record",
+        "steps",
+        "spent"
+      ],
+      "properties": {
+        "record": {
+          "const": "finish"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spent": {
+          "type": "object",
+          "required": [
+            "A",
+            "B"
+          ],
+          "properties": {
+            "A": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "B": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

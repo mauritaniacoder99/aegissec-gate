@@ -1,0 +1,44 @@
+name: Functional checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux release tests and synthetic drill
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+      RUSTUP_TOOLCHAIN: stable
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Rust and check versions
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustc --version
+          cargo --version
+          python3 --version
+      - name: Build and test the locked source
+        run: |
+          cargo fmt --all -- --check
+          cargo test --release --locked
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo build --release --locked --bin aegissec-gate --example sdk_fixture_host
+          python3 scripts/test_qualification.py -v
+      - name: Exercise the operator and verify the drill
+        run: |
+          bin=target/release/aegissec-gate
+          python3 scripts/operator_socket_check.py "$bin"
+          run="$(mktemp -d)/drill"
+          "$bin" drill "$run"
+          "$bin" evidence verify "$run/freeze_survives_restart"
+          python3 scripts/verify_drill_export.py "$run"
+          python3 scripts/check_english.py "$bin" "$run/report.html" C

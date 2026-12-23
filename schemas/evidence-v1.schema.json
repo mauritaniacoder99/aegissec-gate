@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AegisSec Gate evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "sequence",
+    "operation",
+    "scope",
+    "root",
+    "mode",
+    "revision",
+    "generation",
+    "catalog_digest",
+    "rule_id",
+    "capability",
+    "verdict",
+    "reason",
+    "phase",
+    "receiver_evidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "scope": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "root": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1"
+      ]
+    },
+    "mode": {
+      "const": "enforce"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "catalog_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rule_id": {
+      "enum": [
+        "registered.read",
+        "registered.restricted",
+        "registered.note",
+        "registered.publish",
+        "registered.release_marker",
+        "registered.default"
+      ]
+    },
+    "capability": {
+      "enum": [
+        "read",
+        "restricted",
+        "note",
+        "publish",
+        "release_marker",
+        null
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "ADMIT",
+        "HOLD",
+        "DENY",
+        "INDETERMINATE"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "AUTHORIZED",
+        "FREEZE_ACTIVE",
+        "ACTION_NOT_REGISTERED",
+        "PARENT_RESTRICTION",
+        "LABEL_LIMIT",
+        "QUOTA",
+        "REVIEW_REQUIRED",
+        "INVALID_ID",
+        "CONFLICTING_ID",
+        "CLOCK_UNAVAILABLE",
+        "RELEASE_IDENTITY_MISMATCH",
+        "PROVENANCE_UNKNOWN",
+        "PROVENANCE_STALE",
+        "PROVENANCE_REVOKED"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "WITHHELD",
+        "HANDOFF_STARTED",
+        "RECEIVED",
+        "EFFECT_CONFIRMED",
+        "FAILED",
+        "UNKNOWN"
+      ]
+    },
+    "receiver_evidence": {
+      "enum": [
+        "NONE",
+        "ARRIVAL_ACKNOWLEDGED",
+        "EFFECT_ACKNOWLEDGED"
+      ]
+    }
+  }
+}

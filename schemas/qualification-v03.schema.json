@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AegisSec Gate v0.3 local qualification summary",
+  "type": "object",
+  "required": ["schema", "work_order", "package_version", "run_id", "profile", "build", "checks", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "work_order": {"const": "v0.3"},
+    "package_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+    "profile": {"const": "synthetic_local_qualification"},
+    "test_count": {"type": "integer", "minimum": 0},
+    "authenticated": {"const": false},
+    "artifacts": {"type": "object", "additionalProperties": {"type": "string"}},
+    "changed_files": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "build": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false,
+          "required": ["profile", "executable_sha256", "build_inputs_sha256", "fixture_sha256", "rustc"],
+          "properties": {
+            "profile": {"const": "release"},
+            "executable_sha256": {"$ref": "#/$defs/digest"},
+            "build_inputs_sha256": {"$ref": "#/$defs/digest"},
+            "fixture_sha256": {"$ref": "#/$defs/digest"},
+            "rustc": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {"status": {"$ref": "#/$defs/status"}}
+      }
+    },
+    "status": {"$ref": "#/$defs/status"}
+  },
+  "$defs": {
+    "status": {"enum": ["PASS", "FAIL", "BLOCKED", "NOT RUN"]},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

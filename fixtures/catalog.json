@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "revision": "C1",
+  "routes": {
+    "read": {"adapter":"stdio_and_host","destination":"restricted_local","projection":"opaque_id"},
+    "restricted": {"adapter":"stdio_and_host","destination":"restricted_local","projection":"opaque_id"},
+    "note": {"adapter":"stdio_and_host","destination":"restricted_local","projection":"opaque_id"},
+    "publish": {"adapter":"stdio_and_host","destination":"public_local","projection":"opaque_id"},
+    "release_marker": {"adapter":"host_only","destination":"restricted_local","projection":"immutable_fixture_tuple"}
+  }
+}

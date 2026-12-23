@@ -1,0 +1,32 @@
+# Generated build products and local drills
+/target/
+/.local/
+/.local-state/
+/synthetic-drill/
+/synthetic-state/
+/evidence/*
+!/evidence/README.md
+**/__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+# Local configuration, operator state, review material and raw logs
+.env
+.env.*
+*.pem
+*.key
+*.control.json
+*.jsonl
+*.log
+*.sock
+owner.lock
+state.json
+queue.json
+queue.next
+next.json
+*.tar.gz
+*.zip
+*.patch
+.DS_Store
+.vscode/
+.idea/

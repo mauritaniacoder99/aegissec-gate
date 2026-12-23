@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AegisSec Gate policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "revision",
+    "default",
+    "root_limit",
+    "zone_limit",
+    "read",
+    "restricted",
+    "note",
+    "publish",
+    "release_marker"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,48}$"
+    },
+    "default": {
+      "const": "DENY"
+    },
+    "root_limit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "zone_limit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "label",
+        "clearance",
+        "review"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "label": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "clearance": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "restricted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "label",
+        "clearance",
+        "review"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "label": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "clearance": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "label",
+        "clearance",
+        "review"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "label": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "clearance": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "label",
+        "clearance",
+        "review"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "label": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "clearance": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "release_marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "label",
+        "clearance",
+        "review"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "label": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "clearance": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "RESTRICTED"
+          ]
+        },
+        "review": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

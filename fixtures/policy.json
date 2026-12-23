@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "revision": "P1",
+  "default": "DENY",
+  "root_limit": 2,
+  "zone_limit": 2,
+  "read": {"cost":0,"label":"PUBLIC","clearance":"RESTRICTED","review":false},
+  "restricted": {"cost":0,"label":"RESTRICTED","clearance":"RESTRICTED","review":false},
+  "note": {"cost":1,"label":"INTERNAL","clearance":"RESTRICTED","review":false},
+  "publish": {"cost":1,"label":"PUBLIC","clearance":"PUBLIC","review":true},
+  "release_marker": {"cost":1,"label":"INTERNAL","clearance":"RESTRICTED","review":true}
+}
